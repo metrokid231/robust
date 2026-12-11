@@ -23,3 +23,4 @@ and energy for each hour and the cumulative total.
 The model uses a 2 MW rated turbine, a power coefficient of 0.40, an air
 density of 1.225 kg/m^3, a 3 m/s cut-in speed, and a 25 m/s cut-out speed.
 Power is estimated from the swept rotor area and capped at the rated output.
+The calculated power in watts is converted to megawatts for the hourly output.

@@ -37,6 +37,10 @@ double calculatePowerWatts(double windSpeedMps, double rotorDiameterM) {
     return std::min(availablePowerWatts, kRatedPowerWatts);
 }
 
+double wattsToMegawatts(double powerWatts) {
+    return powerWatts / 1'000'000.0;
+}
+
 } // namespace
 
 int main() {
@@ -70,8 +74,8 @@ int main() {
             return 1;
         }
 
-        const double powerMW =
-            calculatePowerWatts(windSpeedMps, rotorDiameterM) / 1'000'000.0;
+        const double powerWatts = calculatePowerWatts(windSpeedMps, rotorDiameterM);
+        const double powerMW = wattsToMegawatts(powerWatts);
         const double energyMWh = powerMW;
         totalEnergyMWh += energyMWh;
 
